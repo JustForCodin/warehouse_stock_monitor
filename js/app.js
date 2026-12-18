@@ -192,6 +192,46 @@ function renderSummary(visibleProducts) {
 }
 
 /**
+ * Rebuilds the category select options from the loaded catalog while keeping
+ * "All categories" as the default first option.
+ *
+ * @param {Product[]} products - Loaded Product instances.
+ */
+function populateCategoryFilter(products) {
+  const previousSelection = elements.categoryFilter.value;
+  const categories = getDistinctCategories(products);
+
+  elements.categoryFilter.textContent = "";
+  const defaultOption = document.createElement("option");
+  defaultOption.value = "";
+  defaultOption.textContent = "All categories";
+  elements.categoryFilter.appendChild(defaultOption);
+
+  for (const categoryName of categories) {
+    const optionElement = document.createElement("option");
+    optionElement.value = categoryName;
+    optionElement.textContent = categoryName;
+    elements.categoryFilter.appendChild(optionElement);
+  }
+
+  const hasPreviousSelection = categories.includes(previousSelection);
+  elements.categoryFilter.value = hasPreviousSelection ? previousSelection : "";
+}
+
+/**
+ * Applies category filter, name search, and sort in fixed order,
+ * then updates both the summary cards and table for the visible rows.
+ */
+function applyFiltersAndRender() {
+  const categoryFiltered = filterByCategory(loadedProducts, elements.categoryFilter.value);
+  const nameFiltered = filterByName(categoryFiltered, elements.nameSearch.value);
+  const visibleProducts = sortProducts(nameFiltered, elements.sortOrder.value);
+
+  renderSummary(visibleProducts);
+  renderTable(visibleProducts);
+}
+
+/**
  * Fetches the Northwind catalog and updates the UI state accordingly.
  * Handles all rejections locally so there are no unhandled promise rejections.
  */
@@ -202,8 +242,9 @@ async function loadCatalog() {
 
   try {
     loadedProducts = await apiClient.fetchCatalog();
-    renderSummary(loadedProducts);
-    renderTable(loadedProducts);
+    populateCategoryFilter(loadedProducts);
+    setControlsDisabled(false);
+    applyFiltersAndRender();
   } catch (error) {
     renderSummary([]);
     const message = error instanceof Error && error.message.length > 0
@@ -213,5 +254,8 @@ async function loadCatalog() {
   }
 }
 
+elements.categoryFilter.addEventListener("change", applyFiltersAndRender);
+elements.nameSearch.addEventListener("input", applyFiltersAndRender);
+elements.sortOrder.addEventListener("change", applyFiltersAndRender);
 elements.retryButton.addEventListener("click", loadCatalog);
 loadCatalog();
