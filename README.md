@@ -23,7 +23,7 @@ All planned deliverables, GitHub Pages deployment, `AI_NOTES.md`, and the manual
 
 - Started: 2026-12-18 21:42 (+02:00)
 - Completed: 2026-12-18 23:55 (+02:00)
-- Total elapsed: ~2 hours 13 minutes
+- Total elapsed: around 2 hours 13 minutes
 
 ## Assumptions
 
