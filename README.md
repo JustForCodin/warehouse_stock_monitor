@@ -13,16 +13,17 @@ python3 -m http.server
 
 ## Live URL
 
-To be added after enabling GitHub Pages (`Settings -> Pages -> Deploy from branch -> main / root`).
+https://justforcodin.github.io/warehouse_stock_monitor/
 
 ## What was not finished
 
-- GitHub Pages publication and final live checks against the published URL.
-- `AI_NOTES.md` contains headings only and is meant to be filled in by the author.
+All planned deliverables, GitHub Pages deployment, `AI_NOTES.md`, and the manual acceptance checklist in `docs/product-brief.md` are complete.
 
 ## Time spent
 
-To be filled in by the author.
+- Started: 2026-12-18 21:42 (+02:00)
+- Completed: 2026-12-18 23:55 (+02:00)
+- Total elapsed: ~2 hours 13 minutes
 
 ## Assumptions
 
