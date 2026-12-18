@@ -9,6 +9,7 @@
   --color-text-primary: #A9B7C6;
   --color-text-emphasis: #DADADA;
   --color-text-muted: #999999;
+  --color-text-on-accent: #FFFFFF;
   --color-accent-primary: #4B6EAF;
   --color-accent-primary-hover: #5A7FC2;
   --color-focus-ring: #6897BB;
@@ -31,4 +32,387 @@
   --space-6: 24px;
   --space-8: 32px;
   --radius-default: 4px;
+  --radius-pill: 999px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background-color: var(--color-selection);
+  color: var(--color-text-emphasis);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-interface);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-background-page);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.page-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.page-header {
+  background-color: var(--color-background-toolbar);
+  border: 1px solid var(--color-border-default);
+  border-bottom: 2px solid var(--color-accent-decorative);
+  border-radius: var(--radius-default);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.page-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text-emphasis);
+}
+
+.page-subtitle {
+  margin: var(--space-1) 0 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background-color: var(--color-background-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-default);
+  padding: var(--space-3) var(--space-4);
+}
+
+.summary-label,
+.control-label,
+.inventory-table th {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.summary-value {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-emphasis);
+}
+
+.summary-value-reorder {
+  color: var(--color-reorder-text);
+}
+
+.controls-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background-color: var(--color-background-toolbar);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-default);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.control-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--color-text-primary);
+  background-color: var(--color-background-input);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-default);
+}
+
+.control-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.control-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.state-panel {
+  border-radius: var(--radius-default);
+  padding: var(--space-6) var(--space-4);
+}
+
+.state-panel[hidden],
+.table-wrapper[hidden] {
+  display: none;
+}
+
+.loading-panel,
+.empty-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background-color: var(--color-background-surface);
+  border: 1px solid var(--color-border-default);
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-accent-primary);
+  border-top-color: transparent;
+  border-radius: var(--radius-pill);
+  animation: spin-indicator 800ms linear infinite;
+}
+
+@keyframes spin-indicator {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text,
+.empty-text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.error-panel {
+  background-color: var(--color-error-background);
+  border: 1px solid var(--color-error-border);
+  padding: var(--space-4);
+}
+
+.error-title {
+  margin: 0 0 var(--space-2);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+.error-message {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-primary);
+}
+
+.retry-button {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-on-accent);
+  background-color: var(--color-accent-primary);
+  border: none;
+  border-radius: var(--radius-default);
+  cursor: pointer;
+}
+
+.retry-button:hover {
+  background-color: var(--color-accent-primary-hover);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.status-badge-reorder {
+  background-color: var(--color-reorder-badge-background);
+  color: var(--color-reorder-text);
+}
+
+.status-badge-ok {
+  background-color: transparent;
+  color: var(--color-status-ok);
+}
+
+.status-badge-discontinued {
+  background-color: transparent;
+  border: 1px dashed var(--color-border-default);
+  color: var(--color-text-muted);
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cell-name {
+  font-weight: 500;
+  color: var(--color-text-emphasis);
+}
+
+.numeric-column {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 719px) {
+  .inventory-table,
+  .inventory-table tbody {
+    display: block;
+  }
+
+  .inventory-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .inventory-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-2) var(--space-3);
+    background-color: var(--color-background-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-default);
+    padding: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+
+  .inventory-table tr.row-needs-reorder {
+    background-color: var(--color-reorder-background);
+    border-left: 3px solid var(--color-reorder-accent);
+  }
+
+  .inventory-table td {
+    display: block;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .inventory-table td.cell-name {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .inventory-table td.cell-status {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: start;
+  }
+
+  .inventory-table td:not(.cell-name):not(.cell-status)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    color: var(--color-text-muted);
+  }
+}
+
+@media (min-width: 720px) {
+  .page-container {
+    padding: var(--space-6);
+  }
+
+  .page-title {
+    font-size: 24px;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .summary-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+
+  .controls-bar {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .control-group {
+    min-width: 180px;
+  }
+
+  .control-group-search {
+    flex: 1;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    background-color: var(--color-background-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-default);
+  }
+
+  .inventory-table thead {
+    background-color: var(--color-background-toolbar);
+  }
+
+  .inventory-table th,
+  .inventory-table td {
+    padding: 10px var(--space-3);
+    text-align: left;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .inventory-table th.numeric-column,
+  .inventory-table td.numeric-column {
+    text-align: right;
+  }
+
+  .inventory-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .inventory-table tbody tr:hover {
+    background-color: var(--color-background-toolbar);
+  }
+
+  .inventory-table tbody tr.row-needs-reorder {
+    background-color: var(--color-reorder-background);
+    box-shadow: inset 3px 0 0 var(--color-reorder-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+  }
 }
