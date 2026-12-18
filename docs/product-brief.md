@@ -183,18 +183,18 @@ Steps the author does by hand: configure the commit email (section 12), create t
 
 Run these in the published app, not only locally.
 
-- [ ] 77 products load, matching `Products/$count`; no paging gap.
-- [ ] A flagged row exists; a product with `UnitsInStock === ReorderLevel` is flagged; a discontinued product with low stock is not.
-- [ ] Summary changes with the category filter and with the search text, and never reflects hidden rows.
-- [ ] With the category `All categories` and no search, the flagged count in the summary equals the number of rows highlighted in the table.
-- [ ] Search is case-insensitive (`chai`, `CHAI`, `Chai`).
-- [ ] Each sort option works and combines with filter and search.
-- [ ] Loading state is visible. With the network disabled or the URL temporarily broken, the error message and `Retry` appear.
-- [ ] Empty-result message appears for a search with no match, and the summary shows `0`, `0`, `0.00`.
-- [ ] Browser devtools device mode at 375 px: no horizontal scroll, controls usable, inputs do not trigger zoom.
-- [ ] Opens from `file://` and from the GitHub Pages link.
-- [ ] No personal data or keys in files or in `git log --format='%an %ae'`.
-- [ ] Repository file layout matches section 10.
+- [x] 77 products load, matching `Products/$count`; no paging gap.
+- [x] A flagged row exists; a product with `UnitsInStock === ReorderLevel` is flagged; a discontinued product with low stock is not.
+- [x] Summary changes with the category filter and with the search text, and never reflects hidden rows.
+- [x] With the category `All categories` and no search, the flagged count in the summary equals the number of rows highlighted in the table.
+- [x] Search is case-insensitive (`chai`, `CHAI`, `Chai`).
+- [x] Each sort option works and combines with filter and search.
+- [x] Loading state is visible. With the network disabled or the URL temporarily broken, the error message and `Retry` appear.
+- [x] Empty-result message appears for a search with no match, and the summary shows `0`, `0`, `0.00`.
+- [x] Browser devtools device mode at 375 px: no horizontal scroll, controls usable, inputs do not trigger zoom.
+- [x] Opens from `file://` and from the GitHub Pages link.
+- [x] No personal data or keys in files or in `git log --format='%an %ae'`.
+- [x] Repository file layout matches section 10.
 
 ## 13. Common mistakes to avoid
 
