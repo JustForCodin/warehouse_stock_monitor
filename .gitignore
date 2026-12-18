@@ -1,0 +1,14 @@
+# Local prompt log (not published)
+.prompts-log.md
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

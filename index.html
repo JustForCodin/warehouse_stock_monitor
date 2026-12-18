@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warehouse Stock Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/product.js"></script>
+  <script defer src="js/northwind-api-client.js"></script>
+  <script defer src="js/inventory-query.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="page-container">
+    <header class="page-header">
+      <h1 class="page-title">Warehouse Stock Monitor</h1>
+      <p class="page-subtitle">Northwind products and reorder status</p>
+    </header>
+
+    <main>
+      <section class="summary-grid" aria-label="Inventory summary" aria-live="polite">
+        <div class="summary-card">
+          <span class="summary-label">Products shown</span>
+          <span class="summary-value" id="summary-product-count">0</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Need reorder</span>
+          <span class="summary-value" id="summary-reorder-count">0</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Stock value (USD)</span>
+          <span class="summary-value" id="summary-stock-value">0.00</span>
+        </div>
+      </section>
+
+      <section class="controls-bar" aria-label="Filter and sort controls">
+        <div class="control-group">
+          <label class="control-label" for="category-filter">Category</label>
+          <select class="control-input" id="category-filter" disabled>
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="control-group control-group-search">
+          <label class="control-label" for="name-search">Search</label>
+          <input
+            class="control-input"
+            id="name-search"
+            type="search"
+            placeholder="Search by name"
+            autocomplete="off"
+            disabled
+          >
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="sort-order">Sort</label>
+          <select class="control-input" id="sort-order" disabled>
+            <option value="default">Default order</option>
+            <option value="price-ascending">Price: low to high</option>
+            <option value="price-descending">Price: high to low</option>
+            <option value="stock-ascending">Stock: low to high</option>
+            <option value="stock-descending">Stock: high to low</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="content-area" id="content-area" aria-busy="true">
+        <div class="state-panel loading-panel" id="loading-state" aria-live="polite">
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <p class="loading-text">Loading products…</p>
+        </div>
+
+        <div class="state-panel error-panel" id="error-state" role="alert" hidden>
+          <h2 class="error-title">Could not load products</h2>
+          <p class="error-message" id="error-message"></p>
+          <button class="retry-button" id="retry-button" type="button">Retry</button>
+        </div>
+
+        <div class="state-panel empty-panel" id="empty-state" aria-live="polite" hidden>
+          <p class="empty-text">No products match the current filters.</p>
+        </div>
+
+        <div class="table-wrapper" id="table-wrapper" hidden>
+          <table class="inventory-table">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Category</th>
+                <th scope="col">Supplier</th>
+                <th scope="col" class="numeric-column">Price</th>
+                <th scope="col" class="numeric-column">In stock</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

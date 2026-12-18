@@ -1,0 +1,1 @@
+/* Pure query and summary helpers will be implemented in later feature branches. */
