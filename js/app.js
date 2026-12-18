@@ -11,6 +11,9 @@ const apiClient = new NorthwindApiClient();
 let loadedProducts = [];
 
 const elements = {
+  summaryProductCount: document.getElementById("summary-product-count"),
+  summaryReorderCount: document.getElementById("summary-reorder-count"),
+  summaryStockValue: document.getElementById("summary-stock-value"),
   contentArea: document.getElementById("content-area"),
   loadingState: document.getElementById("loading-state"),
   errorState: document.getElementById("error-state"),
@@ -176,17 +179,33 @@ function renderTable(visibleProducts) {
 }
 
 /**
+ * Updates the three summary cards to reflect only the currently visible products.
+ *
+ * @param {Product[]} visibleProducts - Products currently displayed in the table.
+ */
+function renderSummary(visibleProducts) {
+  const summary = summarizeProducts(visibleProducts);
+  elements.summaryProductCount.textContent = String(summary.productCount);
+  elements.summaryReorderCount.textContent = String(summary.reorderCount);
+  elements.summaryReorderCount.classList.toggle("summary-value-reorder", summary.reorderCount > 0);
+  elements.summaryStockValue.textContent = summary.totalStockValue.toFixed(PRICE_DECIMAL_PLACES);
+}
+
+/**
  * Fetches the Northwind catalog and updates the UI state accordingly.
  * Handles all rejections locally so there are no unhandled promise rejections.
  */
 async function loadCatalog() {
   setControlsDisabled(true);
+  renderSummary([]);
   showContentState("loading");
 
   try {
     loadedProducts = await apiClient.fetchCatalog();
+    renderSummary(loadedProducts);
     renderTable(loadedProducts);
   } catch (error) {
+    renderSummary([]);
     const message = error instanceof Error && error.message.length > 0
       ? error.message
       : "An unexpected error occurred while loading products.";
